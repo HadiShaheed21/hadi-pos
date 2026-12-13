@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await b.newPage();
+const order = [];
+p.on('response', r => { if (r.url().includes('clout-logo')) order.push(`REQ ${r.url().split('/').pop()} status=${r.status()}`); });
+p.on('console', m => { if (/hydrat|Warning/i.test(m.text())) order.push(`CONSOLE[${m.type()}] ${m.text().slice(0,140)}`); });
+await p.goto('http://localhost:3000/shop', { waitUntil: 'load' });
+await p.waitForTimeout(3000);
+console.log(order.length ? order.join('\n') : 'no requests logged');
+console.log('--- final DOM ---');
+console.log(JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('img.clout-logo')].map(i => ({ src: i.getAttribute('src'), nat: i.naturalWidth })))));
+await b.close();

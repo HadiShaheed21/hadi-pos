@@ -1,0 +1,99 @@
+node_modules/
+dist/
+release/
+mas-build-output/
+*.db
+*.db-shm
+*.db-wal
+# Intentional exception: a real committed DB fixture for the upgrade-path
+# regression test (tests/upgrade-path.test.ts, specs/DatabaseMigrations.md).
+!tests/fixtures/upgrade-snapshots/*.db
+backups/
+.env
+.env.local
+.env.*.local
+.DS_Store
+.claude/
+.agents/
+docs/superpowers/
+.superpowers
+.gstack
+# WhatsApp linked-device credentials (Baileys auth state) — never commit
+whatsapp-auth/
+
+# Local pentest reports/PoCs — never commit
+vuln/
+
+# Apple signing assets — NEVER commit
+xcode/
+build/flo.provisionprofile
+*.cer
+*.p12
+*.p8
+*.key
+*.pem
+*.certSigningRequest
+*.provisionprofile
+*.mobileprovision
+
+.next/
+brain/
+
+# Private code-review reports and remediation notes — never commit
+code-review/
+
+# Private shared docs repo — cloned in by hand, never tracked here (see AGENTS.md)
+specs/
+test-results/
+
+# Generated/build files
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+out/
+**/out/
+out 2/
+**/out 2/
+dist/
+**/dist/
+build/
+**/build/
+
+# TypeScript cache
+*.tsbuildinfo
+**/*.tsbuildinfo
+
+# Local databases
+*.db
+*.db-wal
+*.db-shm
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# Private data
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+backups/
+whatsapp-auth/
+*.pem
+*.key
+
+# Build and local files
+node_modules/
+dist/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+.DS_Store
